@@ -23,7 +23,11 @@ interface MessagesListProps {
   onDelete?: (id: number) => void;
   myLocalId?: number | null;
   /** Optional banner above the list — e.g. delete-failed warning. */
-  notice?: { severity: 'warning' | 'error' | 'info' | 'success'; message: string; onClose?: () => void } | null;
+  notice?: {
+    severity: 'warning' | 'error' | 'info' | 'success';
+    message: string;
+    onClose?: () => void;
+  } | null;
 }
 
 /**

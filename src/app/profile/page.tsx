@@ -1,13 +1,6 @@
 import { redirect } from 'next/navigation';
 import Link from 'next/link';
-import {
-  Avatar,
-  Box,
-  Button,
-  Container,
-  Stack,
-  Typography,
-} from '@mui/material';
+import { Avatar, Box, Button, Container, Stack, Typography } from '@mui/material';
 import PersonIcon from '@mui/icons-material/Person';
 import HomeIcon from '@mui/icons-material/Home';
 
@@ -69,8 +62,8 @@ export default async function ProfilePage() {
           align="center"
           sx={{ mb: 2 }}
         >
-          This page lives outside <code>(dashboard)</code>, so middleware doesn&apos;t gate it.
-          The page itself calls <code>await auth()</code> and redirects when there&apos;s no session.
+          This page lives outside <code>(dashboard)</code>, so middleware doesn&apos;t gate it. The
+          page itself calls <code>await auth()</code> and redirects when there&apos;s no session.
         </Typography>
 
         <Stack
@@ -82,11 +75,28 @@ export default async function ProfilePage() {
             borderRadius: 1,
           }}
         >
-          <Row label="Name" value={session.user?.name ?? '—'} />
-          <Row label="Email" value={session.user?.email ?? '—'} />
-          <Row label="id_token sub" value={session.user?.id ?? '—'} />
-          <Row label="access_token sub" value={accessSub ?? '—'} />
-          <Row label="access_token expires" value={formatExp(session.accessTokenExpires ? session.accessTokenExpires / 1000 : undefined)} />
+          <Row
+            label="Name"
+            value={session.user?.name ?? '—'}
+          />
+          <Row
+            label="Email"
+            value={session.user?.email ?? '—'}
+          />
+          <Row
+            label="id_token sub"
+            value={session.user?.id ?? '—'}
+          />
+          <Row
+            label="access_token sub"
+            value={accessSub ?? '—'}
+          />
+          <Row
+            label="access_token expires"
+            value={formatExp(
+              session.accessTokenExpires ? session.accessTokenExpires / 1000 : undefined
+            )}
+          />
         </Stack>
 
         <Button

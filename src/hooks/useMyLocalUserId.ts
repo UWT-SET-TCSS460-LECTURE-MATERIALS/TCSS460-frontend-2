@@ -54,7 +54,9 @@ export function useMyLocalUserId(): UseMyLocalUserIdResult {
       if (typeof sub === 'string') mySub = sub;
     } catch (err) {
       setId(null);
-      setError(`Could not decode access token: ${err instanceof Error ? err.message : String(err)}`);
+      setError(
+        `Could not decode access token: ${err instanceof Error ? err.message : String(err)}`
+      );
       return;
     }
     if (!mySub) {
