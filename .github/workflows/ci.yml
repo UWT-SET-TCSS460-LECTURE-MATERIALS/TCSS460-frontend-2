@@ -1,0 +1,43 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+jobs:
+  lint-and-build:
+    runs-on: ubuntu-latest
+
+    env:
+      # Build needs these to be set; values are dummies. Real values live in
+      # the deployment environment, not in CI.
+      NEXTAUTH_URL: http://localhost:3000
+      NEXTAUTH_SECRET: ci-dummy-secret-do-not-use-in-prod
+      AUTH_TCSS460_ISSUER: https://example.test
+      AUTH_TCSS460_CLIENT_ID: ci
+      AUTH_TCSS460_CLIENT_SECRET: ci
+      AUTH_TCSS460_AUDIENCE: ci
+      NEXT_PUBLIC_API_BASE_URL: http://localhost:3001
+      NEXT_PUBLIC_AUTH_ISSUER: https://example.test
+      NEXT_PUBLIC_AUTH_AUDIENCE: ci
+
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - name: Format Check
+        run: npm run format:check
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Build
+        run: npm run build
