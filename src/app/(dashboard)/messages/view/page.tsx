@@ -9,6 +9,7 @@ import MessagesList from '@/components/MessagesList';
 import { ApiError, apiAuthed } from '@/lib/api';
 import { useMessages } from '@/hooks/useMessages';
 import { useMyLocalUserId } from '@/hooks/useMyLocalUserId';
+import { APP_CONFIG } from '@/config';
 
 /**
  * Authenticated message view. Reachable via `(dashboard)` — middleware ensures
@@ -67,6 +68,7 @@ export default function MessageViewPage() {
           error={error}
           priority={priority}
           onPriorityChange={setPriority}
+          basePath={APP_CONFIG.routes.messagesView}
           onDelete={handleDelete}
           myLocalId={myLocalId}
           notice={

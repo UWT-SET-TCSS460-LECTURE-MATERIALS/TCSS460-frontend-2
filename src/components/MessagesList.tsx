@@ -15,6 +15,12 @@ interface MessagesListProps {
   priority: Priority | null;
   onPriorityChange: (priority: Priority | null) => void;
   /**
+   * Base path used by each row to build its detail-page link. Pass the path
+   * the list page lives at (e.g. `/messages` or `/messages/view`) so the
+   * detail route stays inside the same shell as the list.
+   */
+  basePath: string;
+  /**
    * When provided, each row gets a delete button. `myLocalId` decides whether
    * the icon is `Delete` (matches authorId — click expected to succeed) or
    * `DeleteForever` (caller is not the author — server will 403). When omitted,
@@ -41,6 +47,7 @@ export default function MessagesList({
   error,
   priority,
   onPriorityChange,
+  basePath,
   onDelete,
   myLocalId = null,
   notice = null,
@@ -105,6 +112,7 @@ export default function MessagesList({
               <Fragment key={msg.id}>
                 <MessageListItem
                   message={msg}
+                  basePath={basePath}
                   onDelete={onDelete}
                   canDelete={myLocalId !== null && msg.authorId === myLocalId}
                 />

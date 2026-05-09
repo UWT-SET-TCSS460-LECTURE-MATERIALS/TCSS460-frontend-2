@@ -28,5 +28,5 @@ export default auth((request) => {
 });
 
 export const config = {
-  matcher: ['/dashboard', '/messages/view', '/messages/send', '/debug'],
+  matcher: ['/dashboard', '/messages/view', '/messages/view/:id', '/messages/send', '/debug'],
 };

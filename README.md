@@ -109,16 +109,18 @@ NEXT_PUBLIC_API_BASE_URL=https://tcss-460-backend-3.onrender.com
 The app intentionally demonstrates three auth-gating patterns side by side
 (see `CLAUDE.md` → Routing for the full discussion):
 
-| Path             | Auth required        | What it does                                            |
-| ---------------- | -------------------- | ------------------------------------------------------- |
-| `/`              | No (server redirect) | Splash; signed-in users are redirected to `/dashboard`  |
-| `/messages`      | No                   | `GET /v2/messages` — public read-only list              |
-| `/dashboard`     | Yes (middleware)     | Landing tiles (Read / Send / Profile / Debug)           |
-| `/messages/view` | Yes (middleware)     | `GET /v2/messages?priority=…` + delete on your own rows |
-| `/messages/send` | Yes (middleware)     | `POST /v2/messages` — RHF + Zod form                    |
-| `/debug`         | Yes (middleware)     | Decoded session tokens + JWKS verify                    |
-| `/profile`       | Yes (per-page)       | `await auth()` demo — outside the `(dashboard)` group   |
-| `/api/auth/*`    | —                    | Auth.js v5 route handlers (sign-in, callback, session)  |
+| Path                  | Auth required        | What it does                                                                   |
+| --------------------- | -------------------- | ------------------------------------------------------------------------------ |
+| `/`                   | No (server redirect) | Splash; signed-in users are redirected to `/dashboard`                         |
+| `/messages`           | No                   | `GET /v2/messages` — public read-only list                                     |
+| `/messages/[id]`      | No                   | `GET /v2/messages/:id` — single-message detail (dynamic route param demo)      |
+| `/dashboard`          | Yes (middleware)     | Landing tiles (Read / Send / Profile / Debug)                                  |
+| `/messages/view`      | Yes (middleware)     | `GET /v2/messages?priority=…` + delete on your own rows                        |
+| `/messages/view/[id]` | Yes (middleware)     | Authenticated detail view — sibling of `/messages/[id]` inside dashboard shell |
+| `/messages/send`      | Yes (middleware)     | `POST /v2/messages` — RHF + Zod form                                           |
+| `/debug`              | Yes (middleware)     | Decoded session tokens + JWKS verify                                           |
+| `/profile`            | Yes (per-page)       | `await auth()` demo — outside the `(dashboard)` group                          |
+| `/api/auth/*`         | —                    | Auth.js v5 route handlers (sign-in, callback, session)                         |
 
 ## Tech Stack
 
@@ -144,13 +146,15 @@ src/
 │   ├── api/auth/[...nextauth]/      # Auth.js v5 handlers
 │   ├── messages/                    # Public read-only messages
 │   │   ├── layout.tsx               # PublicShell wrapper
-│   │   └── page.tsx                 # GET /v2/messages — public list
+│   │   ├── page.tsx                 # GET /v2/messages — public list
+│   │   └── [id]/page.tsx            # GET /v2/messages/:id — single-message detail (dynamic param)
 │   ├── profile/page.tsx             # Per-page `await auth()` demo
 │   └── (dashboard)/                 # Signed-in area, gated by middleware.ts
 │       ├── layout.tsx               # DashboardShell wrapper
 │       ├── dashboard/page.tsx       # Landing tiles (Read / Send / Profile / Debug)
 │       ├── messages/
 │       │   ├── view/page.tsx        # GET /v2/messages — filter + delete on own rows
+│       │   ├── view/[id]/page.tsx   # Authenticated detail (sibling of /messages/[id])
 │       │   └── send/page.tsx        # POST /v2/messages — RHF + Zod
 │       └── debug/page.tsx           # Token panels + JWKS verify
 ├── components/
@@ -163,9 +167,11 @@ src/
 │   ├── HomeSignInButton.tsx         # Big primary Sign-In CTA for the splash
 │   ├── PrioritySelector.tsx         # MUI ToggleButtonGroup over Priority
 │   ├── PriorityAvatar.tsx           # Colored avatar for a Priority value
-│   ├── MessageListItem.tsx          # Row + delete button (only on own messages)
+│   ├── MessageListItem.tsx          # Row (links to /messages/[id]) + delete on own messages
 │   ├── MessagesList.tsx             # Filter + list + states (used by both views)
 │   ├── MessageSendForm.tsx          # RHF + Zod form (client child of /send)
+│   ├── MessageDetailContent.tsx     # Shared layout for both detail pages
+│   ├── MessageDetailActions.tsx     # Client child of detail pages (author-only delete)
 │   ├── TokenPanel.tsx               # Decoded JWT view (used by /debug)
 │   └── Logo.tsx
 ├── hooks/

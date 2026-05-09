@@ -6,6 +6,7 @@ import { Box, Container, Typography } from '@mui/material';
 import type { Priority } from '@/types/priority';
 import MessagesList from '@/components/MessagesList';
 import { useMessages } from '@/hooks/useMessages';
+import { APP_CONFIG } from '@/config';
 
 /**
  * Public read-only message feed. Anyone can browse — no sign-in required.
@@ -45,6 +46,7 @@ export default function PublicMessagesPage() {
           error={error}
           priority={priority}
           onPriorityChange={setPriority}
+          basePath={APP_CONFIG.routes.messagesPublic}
         />
       </Box>
     </Container>
