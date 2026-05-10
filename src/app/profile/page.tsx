@@ -24,7 +24,10 @@ import { APP_CONFIG } from '@/config';
 export default async function ProfilePage() {
   const session = await auth();
   if (!session) {
-    redirect(`/api/auth/signin?callbackUrl=${APP_CONFIG.routes.profile}`);
+    const signInUrl = new URL('/api/auth/signin', 'http://placeholder');
+    signInUrl.searchParams.set('callbackUrl', APP_CONFIG.routes.profile);
+    // `redirect` accepts relative paths; pathname+search avoids the placeholder origin.
+    redirect(`${signInUrl.pathname}${signInUrl.search}`);
   }
 
   const accessSub = (() => {

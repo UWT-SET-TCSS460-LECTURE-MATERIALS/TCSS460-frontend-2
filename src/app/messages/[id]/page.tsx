@@ -1,9 +1,25 @@
+import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 
 import { ApiError, apiGet } from '@/lib/api';
 import type { MessageResponse } from '@/types/message';
 import MessageDetailContent from '@/components/MessageDetailContent';
 import { APP_CONFIG } from '@/config';
+
+/**
+ * App Router idiom: `generateMetadata` is the dynamic counterpart to the
+ * static `metadata` export. It receives the same `params` Promise the page
+ * does, so the `<title>` reflects the actual route. Renders before the page
+ * body — the browser tab updates as soon as the id resolves.
+ */
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ id: string }>;
+}): Promise<Metadata> {
+  const { id } = await params;
+  return { title: `Message #${id} — ${APP_CONFIG.app.title}` };
+}
 
 /**
  * Public detail view for a single message — `GET /v2/messages/:id`.

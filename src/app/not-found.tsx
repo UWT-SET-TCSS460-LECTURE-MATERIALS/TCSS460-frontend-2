@@ -20,8 +20,8 @@ export default function NotFound() {
         <Typography
           variant="h1"
           component="h1"
+          color="secondary"
           gutterBottom
-          sx={{ color: 'secondary.dark' }}
         >
           404
         </Typography>
@@ -44,9 +44,9 @@ export default function NotFound() {
           component={Link}
           href={APP_CONFIG.routes.home}
           variant="contained"
+          color="secondary"
           size="large"
           startIcon={<HomeIcon />}
-          sx={{ bgcolor: 'secondary.dark' }}
         >
           Return Home
         </Button>

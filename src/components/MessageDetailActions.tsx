@@ -32,7 +32,9 @@ export default function MessageDetailActions({
   const [deleting, setDeleting] = useState(false);
 
   const canDelete = myLocalId !== null && myLocalId === authorId;
-
+  // Render nothing when there's nothing to show: no delete affordance and no
+  // error to surface. Anything else (the button OR the warning OR both) drops
+  // into the JSX below.
   if (!canDelete && !myIdError) return null;
 
   const handleDelete = async () => {

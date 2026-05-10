@@ -6,6 +6,16 @@ import type { Priority } from '@/types/priority';
 import type { Message, MessagesListResponse } from '@/types/message';
 import { ApiError, apiGet } from '@/lib/api';
 
+/**
+ * Pagination + sort defaults for the demo. Backend-3 paginates server-side;
+ * we ask for the most-recent 50 and call it a day. Real apps would lift these
+ * to component props (or URL searchParams) and add UI for paging.
+ */
+const PAGE = '1';
+const PAGE_LIMIT = '50';
+const SORT_FIELD = 'createdAt';
+const SORT_ORDER = 'desc';
+
 interface UseMessagesResult {
   messages: Message[];
   loading: boolean;
@@ -35,10 +45,10 @@ export function useMessages(priority: Priority | null): UseMessagesResult {
     setError(null);
 
     const params = new URLSearchParams({
-      page: '1',
-      limit: '50',
-      sort: 'createdAt',
-      order: 'desc',
+      page: PAGE,
+      limit: PAGE_LIMIT,
+      sort: SORT_FIELD,
+      order: SORT_ORDER,
     });
     if (priority !== null) {
       params.set('priority', String(priority));

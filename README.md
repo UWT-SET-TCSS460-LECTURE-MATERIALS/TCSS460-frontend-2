@@ -147,14 +147,20 @@ src/
 │   ├── messages/                    # Public read-only messages
 │   │   ├── layout.tsx               # PublicShell wrapper
 │   │   ├── page.tsx                 # GET /v2/messages — public list
-│   │   └── [id]/page.tsx            # GET /v2/messages/:id — single-message detail (dynamic param)
+│   │   └── [id]/                    # Single-message detail (dynamic param)
+│   │       ├── page.tsx             # GET /v2/messages/:id — server component
+│   │       ├── loading.tsx          # Suspense fallback during server fetch
+│   │       └── not-found.tsx        # Route-scoped 404 when notFound() is called
 │   ├── profile/page.tsx             # Per-page `await auth()` demo
 │   └── (dashboard)/                 # Signed-in area, gated by middleware.ts
 │       ├── layout.tsx               # DashboardShell wrapper
 │       ├── dashboard/page.tsx       # Landing tiles (Read / Send / Profile / Debug)
 │       ├── messages/
 │       │   ├── view/page.tsx        # GET /v2/messages — filter + delete on own rows
-│       │   ├── view/[id]/page.tsx   # Authenticated detail (sibling of /messages/[id])
+│       │   ├── view/[id]/           # Authenticated detail (sibling of /messages/[id])
+│       │   │   ├── page.tsx
+│       │   │   ├── loading.tsx
+│       │   │   └── not-found.tsx
 │       │   └── send/page.tsx        # POST /v2/messages — RHF + Zod
 │       └── debug/page.tsx           # Token panels + JWKS verify
 ├── components/
@@ -176,7 +182,8 @@ src/
 │   └── Logo.tsx
 ├── hooks/
 │   ├── useMessages.ts               # GET /v2/messages with priority + reload
-│   └── useMyLocalUserId.ts          # access-token sub → backend-3 numeric id
+│   ├── useMyLocalUserId.ts          # access-token sub → backend-3 numeric id
+│   └── usePriorityFilter.ts         # priority filter ↔ ?priority= URL searchParam
 ├── lib/
 │   ├── auth.ts                      # Auth.js v5 config (OIDC against auth-sq)
 │   ├── api.ts                       # apiGet (public) + apiAuthed (Bearer)

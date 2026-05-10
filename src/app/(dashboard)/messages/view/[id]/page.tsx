@@ -1,9 +1,19 @@
+import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 
 import { ApiError, apiGet } from '@/lib/api';
 import type { MessageResponse } from '@/types/message';
 import MessageDetailContent from '@/components/MessageDetailContent';
 import { APP_CONFIG } from '@/config';
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ id: string }>;
+}): Promise<Metadata> {
+  const { id } = await params;
+  return { title: `Message #${id} — ${APP_CONFIG.app.title}` };
+}
 
 /**
  * Dashboard detail view for a single message — sibling of the public

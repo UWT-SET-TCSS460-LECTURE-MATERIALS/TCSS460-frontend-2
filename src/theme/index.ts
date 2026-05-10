@@ -111,8 +111,12 @@ export const defaultTheme = createTheme({
       xl: 1536,
     },
   },
+  // Per-component overrides below were lifted from `TCSS460-frontend-1` for
+  // visual continuity. They aren't part of the Next.js / Auth / RHF lecture
+  // story — students reading this file for "how do I theme MUI?" should focus
+  // on the `palette` and `typography` blocks above. Trim freely if students
+  // copy this theme into their own projects.
   components: {
-    // Customize CssBaseline behavior
     MuiCssBaseline: {
       styleOverrides: {
         body: {

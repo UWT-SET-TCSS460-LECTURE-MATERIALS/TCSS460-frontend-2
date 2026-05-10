@@ -1,11 +1,11 @@
 'use client';
 
-import { useState } from 'react';
+import { Suspense } from 'react';
 import { Box, Container, Typography } from '@mui/material';
 
-import type { Priority } from '@/types/priority';
 import MessagesList from '@/components/MessagesList';
 import { useMessages } from '@/hooks/useMessages';
+import { usePriorityFilter } from '@/hooks/usePriorityFilter';
 import { APP_CONFIG } from '@/config';
 
 /**
@@ -16,7 +16,20 @@ import { APP_CONFIG } from '@/config';
  * URL drives the SQL" still lands here.
  */
 export default function PublicMessagesPage() {
-  const [priority, setPriority] = useState<Priority | null>(null);
+  return (
+    <Suspense fallback={null}>
+      <PublicMessagesView />
+    </Suspense>
+  );
+}
+
+/**
+ * Inner component that actually reads `useSearchParams`. Next.js requires
+ * any client component using `useSearchParams` to be wrapped in `Suspense`
+ * so the static-render path has a fallback while params resolve.
+ */
+function PublicMessagesView() {
+  const [priority, setPriority] = usePriorityFilter();
   const { messages, loading, error } = useMessages(priority);
 
   return (

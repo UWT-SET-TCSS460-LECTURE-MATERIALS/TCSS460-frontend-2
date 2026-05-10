@@ -3,7 +3,7 @@
 import { SxProps, Theme, useTheme } from '@mui/material/styles';
 import { Box } from '@mui/material';
 
-export type LogoVariant = 'full' | 'small' | 'icon' | 'monochrome';
+export type LogoVariant = 'full' | 'icon';
 
 interface LogoProps {
   variant?: LogoVariant;
@@ -234,8 +234,6 @@ export default function Logo({ variant = 'full', width, height, sx }: LogoProps)
       case 'icon':
         return renderIconLogo();
       case 'full':
-      case 'small':
-      case 'monochrome':
       default:
         return renderFullLogo();
     }

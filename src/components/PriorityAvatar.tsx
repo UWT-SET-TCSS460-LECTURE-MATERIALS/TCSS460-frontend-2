@@ -1,6 +1,6 @@
 'use client';
 
-import Avatar from '@mui/material/Avatar';
+import { Avatar } from '@mui/material';
 
 import { PRIORITY, type Priority } from '@/types/priority';
 

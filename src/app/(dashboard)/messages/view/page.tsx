@@ -1,14 +1,14 @@
 'use client';
 
-import { useState } from 'react';
+import { Suspense, useState } from 'react';
 import { Avatar, Box, Container, Typography } from '@mui/material';
 import EmailIcon from '@mui/icons-material/Email';
 
-import type { Priority } from '@/types/priority';
 import MessagesList from '@/components/MessagesList';
 import { ApiError, apiAuthed } from '@/lib/api';
 import { useMessages } from '@/hooks/useMessages';
 import { useMyLocalUserId } from '@/hooks/useMyLocalUserId';
+import { usePriorityFilter } from '@/hooks/usePriorityFilter';
 import { APP_CONFIG } from '@/config';
 
 /**
@@ -16,11 +16,20 @@ import { APP_CONFIG } from '@/config';
  * the user is signed in by the time this renders, so no `useSession()` gating
  * is needed.
  *
- * Each row carries a Delete (own) or DeleteForever (someone else's) icon. The
- * server enforces the actual policy; the icons just hint at the outcome.
+ * The delete button only renders on rows the signed-in user authored
+ * (`myLocalId === message.authorId`). The server is still authoritative and
+ * would 403 a non-author DELETE; the UI just hides the affordance to match.
  */
 export default function MessageViewPage() {
-  const [priority, setPriority] = useState<Priority | null>(null);
+  return (
+    <Suspense fallback={null}>
+      <MessageViewInner />
+    </Suspense>
+  );
+}
+
+function MessageViewInner() {
+  const [priority, setPriority] = usePriorityFilter();
   const [deleteError, setDeleteError] = useState<string | null>(null);
   const { messages, loading, error, reload } = useMessages(priority);
   const { id: myLocalId, error: myIdError } = useMyLocalUserId();

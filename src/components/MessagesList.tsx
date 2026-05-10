@@ -21,10 +21,11 @@ interface MessagesListProps {
    */
   basePath: string;
   /**
-   * When provided, each row gets a delete button. `myLocalId` decides whether
-   * the icon is `Delete` (matches authorId — click expected to succeed) or
-   * `DeleteForever` (caller is not the author — server will 403). When omitted,
-   * no delete buttons render.
+   * When provided, the delete button is rendered on each row whose author
+   * matches `myLocalId` (the signed-in user's local backend-3 id). Rows
+   * authored by anyone else show no button at all — the server is still the
+   * authority (it would 403 a non-author DELETE), the UI just doesn't tease
+   * an action that wouldn't succeed. When omitted, no delete buttons render.
    */
   onDelete?: (id: number) => void;
   myLocalId?: number | null;
